@@ -1,6 +1,7 @@
 # The only way this site goes online. Settings > Pages > Source must be "GitHub Actions".
-# Content: only what carries two signatures made on the owner's computer (site/ricevuta.json). Numbers: every hour, only those
-# signed by their engines, written in a copy that is then compared with the signed content. Any "no": the site stays as it is.
+# Content: only what carries two signatures made on the owner's computer (site/ricevuta.json). Numbers: four times an hour, only
+# those signed by their engines, written in a copy that is then compared with the signed content. Nothing new: nothing is
+# published. Any "no": the site stays as it is. GitHub may start a timer late or skip it: that is why there are four.
 # This file holds the public keys and the fingerprints of the three programs: whoever changes it can open the gate.
 name: cancello
 
@@ -8,7 +9,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "41 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 permissions: {}
