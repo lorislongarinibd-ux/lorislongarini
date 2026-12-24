@@ -1,0 +1,75 @@
+# The only way this site goes online. Settings > Pages > Source must be "GitHub Actions".
+# Content: only what carries two signatures made on the owner's computer (site/ricevuta.json). Numbers: every hour, only those
+# signed by their engines, written in a copy that is then compared with the signed content. Any "no": the site stays as it is.
+# This file holds the public keys and the fingerprints of the three programs: whoever changes it can open the gate.
+name: cancello
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: cancello
+  cancel-in-progress: false
+
+env:
+  SITO: lorislongarini.it
+  CHIAVI: 222b1cbe86ff8513d26c9bd55ed10c4ac1b6a3d6b8bdc624b30afc4f81f3532d,32b2d6e97deb143bade7adf46193a1cc62740831d5d3a46b523eb3ec0af74264
+  VETRINA_URL: https://yandolpnovvjiqfacqfq.supabase.co/functions/v1/vetrina
+  VETRINA_CHIAVI: '{"concordgrid":"","liquidor":"JVGxNnHFaNynQU7ngEK4uH6pBZdu75dh1qpku5KqM2Y="}'
+  CANCELLO: 5d7c39946ff7717260a8fcea57e18643871072e9df6de449169065771c90dcbc
+  AGGIORNA: ea257c655f3af5061a4ea2fe8e4180072f766d47c1e01d1f5bbe3d3e40f94310
+  APPLICA: ace8f116f0071c78b0c09bfbaaeaab6a9c2da7c69da9538576da6257cbf36017
+
+jobs:
+  esame:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      pubblica: ${{ steps.copia.outputs.pubblica }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: 1. The signed content
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' "$CANCELLO" cancello.py "$AGGIORNA" aggiorna.py "$APPLICA" applica.py | sha256sum --check --strict -
+          python3 -I cancello.py --sito "$SITO" --chiavi "$CHIAVI" --cartella site --vivo "https://$SITO/"
+      - name: 2. Today's numbers, in a copy
+        run: |
+          set -euo pipefail
+          python3 -I aggiorna.py --azione site "$RUNNER_TEMP/copia" --vivo "https://$SITO/" --applica applica.py
+      - name: 3. The copy against the signed content
+        id: copia
+        run: |
+          set -euo pipefail
+          echo "$CANCELLO  cancello.py" | sha256sum --check --strict -
+          python3 -I cancello.py --sito "$SITO" --chiavi "$CHIAVI" --cartella site --vivo "https://$SITO/" --copia "$RUNNER_TEMP/copia" --vetrina "$VETRINA_URL" --motori "$VETRINA_CHIAVI" --uscita "$RUNNER_TEMP/uscita"
+      - if: steps.copia.outputs.pubblica == 'si'
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
+        with:
+          path: ${{ runner.temp }}/uscita
+          retention-days: 1
+
+  pubblica:
+    needs: esame
+    if: needs.esame.outputs.pubblica == 'si'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.uscita.outputs.page_url }}
+    steps:
+      - id: uscita
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

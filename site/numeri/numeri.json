@@ -1,0 +1,179 @@
+{
+"v": 1,
+"n": {
+"certamen.fpga": {
+"x": 156,
+"al": "2026-12-21"
+},
+"concordgrid.silicio": {
+"x": 1024000,
+"al": "2026-12-23"
+},
+"ea.fpga": {
+"x": 120,
+"al": "2026-12-21"
+},
+"ea.ordini": {
+"x": 1547,
+"al": "2026-12-21"
+},
+"ea.ostili": {
+"x": 1331590,
+"al": "2026-12-21"
+},
+"fusor.fpga": {
+"x": 107,
+"al": "2026-12-21"
+},
+"liquidor.fpga": {
+"x": 130,
+"al": "2026-12-21"
+},
+"paritas.errori": {
+"x": 50000,
+"al": "2026-12-22"
+},
+"paritas.fpga": {
+"x": 113,
+"al": "2026-12-21"
+},
+"portafoglio.filo.limite": {
+"x": 300,
+"al": "2026-12-18"
+},
+"portafoglio.filo.massimo": {
+"x": 200,
+"al": "2026-12-18"
+},
+"portafoglio.filo.mbit": {
+"x": 100,
+"al": "2026-12-18"
+},
+"portafoglio.filo.mediana": {
+"x": 180,
+"al": "2026-12-18"
+},
+"portafoglio.filo.risposte": {
+"x": 42000000,
+"al": "2026-12-18"
+},
+"portafoglio.firme": {
+"x": 395,
+"al": "2026-12-23"
+},
+"portafoglio.fpga.decisioni": {
+"x": 18119393280,
+"al": "2026-12-17"
+},
+"portafoglio.fpga.mhz": {
+"x": 300,
+"al": "2026-12-17"
+},
+"portafoglio.fpga.miliardi": {
+"x": 18,
+"al": "2026-12-17"
+},
+"portafoglio.fpga.tecnologie": {
+"x": 55,
+"al": "2026-12-17"
+},
+"portafoglio.gate.A": {
+"x": 2,
+"al": "2026-12-18"
+},
+"portafoglio.gate.D": {
+"x": 21,
+"al": "2026-12-18"
+},
+"portafoglio.gate.H": {
+"x": 1,
+"al": "2026-12-18"
+},
+"portafoglio.gate.K": {
+"x": 1,
+"al": "2026-12-18"
+},
+"portafoglio.gate.N": {
+"x": 7,
+"al": "2026-12-18"
+},
+"portafoglio.gate.R": {
+"x": 10,
+"al": "2026-12-18"
+},
+"portafoglio.gate.S": {
+"x": 43,
+"al": "2026-12-18"
+},
+"portafoglio.gate.V": {
+"x": 10,
+"al": "2026-12-18"
+},
+"portafoglio.gate.riconciliate": {
+"x": 23,
+"al": "2026-12-18"
+},
+"portafoglio.gate.superate": {
+"x": 95,
+"al": "2026-12-18"
+},
+"portafoglio.gate.voci": {
+"x": 95,
+"al": "2026-12-18"
+},
+"portafoglio.provate": {
+"x": 65,
+"al": "2026-12-23"
+},
+"portafoglio.resistenza.corse": {
+"x": 1349078,
+"al": "2026-12-08"
+},
+"portafoglio.resistenza.ore": {
+"x": 78,
+"al": "2026-12-08"
+},
+"portafoglio.resistenza.per_tecnologia": {
+"x": 21760,
+"al": "2026-12-08"
+},
+"portafoglio.resistenza.tecnologie": {
+"x": 62,
+"al": "2026-12-08"
+},
+"portafoglio.tecnologie": {
+"x": 65,
+"al": "2026-12-18"
+},
+"portafoglio.tempi.dentro": {
+"x": 4,
+"al": "2026-12-17"
+},
+"portafoglio.tempi.fattore": {
+"x": 45,
+"al": "2026-12-18"
+},
+"portafoglio.tempi.processore": {
+"x": 16,
+"al": "2026-12-18"
+},
+"portafoglio.unbit.lotti": {
+"x": 4320,
+"al": "2026-12-23"
+},
+"portafoglio.unbit.ms": {
+"x": 136.4,
+"dec": 1,
+"al": "2026-12-23"
+},
+"potestas.fpga": {
+"x": 117,
+"al": "2026-12-21"
+},
+"potestas.ostili": {
+"x": 103300,
+"al": "2026-12-22"
+}
+},
+"serie": {}
+}
