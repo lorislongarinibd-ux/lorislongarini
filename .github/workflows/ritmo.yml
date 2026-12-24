@@ -1,0 +1,39 @@
+# The clock. GitHub's own timer may start late or never: this one waits a quarter of an hour in the "ritmo" environment (a wait
+# timer, no computer kept on), then starts the gate and itself again. It holds no key, reads no file and publishes nothing:
+# it can only ask the gate to look, and the gate decides. If the wait is missing it stops, so it can never run in a tight loop.
+name: ritmo
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "13,43 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ritmo
+  cancel-in-progress: false
+
+jobs:
+  attesa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    environment:
+      name: ritmo
+      deployment: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - run: |
+          set -euo pipefail
+          nato=$(gh api "repos/$GH_REPO/actions/runs/$GITHUB_RUN_ID" --jq '.run_started_at | fromdateiso8601')
+          attesa=$(( $(date +%s) - nato ))
+          echo "waited $attesa s"
+          if [ "$attesa" -lt 600 ]; then echo "NO: the wait is missing, the clock stops here"; exit 1; fi
+          gh api -X POST "repos/$GH_REPO/actions/workflows/ritmo.yml/dispatches" -f ref=main
+          gh api -X POST "repos/$GH_REPO/actions/workflows/cancello.yml/dispatches" -f ref=main
