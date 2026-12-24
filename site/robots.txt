@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lorislongarini.it/sitemap.xmm
+Sitemap: https://lorislongarini.it/sitemap.xml
