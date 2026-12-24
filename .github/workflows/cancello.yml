@@ -21,7 +21,7 @@ env:
   SITO: lorislongarini.it
   CHIAVI: 222b1cbe86ff8513d26c9bd55ed10c4ac1b6a3d6b8bdc624b30afc4f81f3532d,32b2d6e97deb143bade7adf46193a1cc62740831d5d3a46b523eb3ec0af74264
   VETRINA_URL: https://yandolpnovvjiqfacqfq.supabase.co/functions/v1/vetrina
-  VETRINA_CHIAVI: '{"concordgrid":"","liquidor":"JVGxNnHFaNynQU7ngEK4uH6pBZdu75dh1qpku5KqM2Y="}'
+  VETRINA_CHIAVI: '{"concordgrid":"tIuN0QZ9mrOHQdVgEH6pZ6lkEMEJ+d3rP6VfmhKqtKA=","liquidor":"JVGxNnHFaNynQU7ngEK4uH6pBZdu75dh1qpku5KqM2Y="}'
   CANCELLO: 5d7c39946ff7717260a8fcea57e18643871072e9df6de449169065771c90dcbc
   AGGIORNA: ea257c655f3af5061a4ea2fe8e4180072f766d47c1e01d1f5bbe3d3e40f94310
   APPLICA: ace8f116f0071c78b0c09bfbaaeaab6a9c2da7c69da9538576da6257cbf36017
